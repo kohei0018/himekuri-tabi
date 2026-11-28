@@ -33,6 +33,17 @@ A page that does not load, is paywalled at the relevant part, or does not state 
       A. 新会場の座標で載せ、note に「会場は変更予定」と書く（おすすめ）  B. 2027年の会場発表まで載せない
 ```
 
+Also write `docs/data-review/<region>-<period>.md` (e.g. `kyoto-2027-spring.md`): one section per item under 選んでください, same numbering, with the choices and every URL the owner may want to open — the source page for each value in question, the official page, and for any location question a map link `https://www.google.com/maps?q=<lat>,<lng>` built from the file's coordinates. Only URLs that were actually opened. The PR body links to this file. Example section:
+
+```
+## 2. naha-hari / 会場
+
+A. 那覇ふ頭の座標で載せる　B. 2027年の会場発表まで載せない
+
+- 会場変更の記事（琉球新報 2026-04-29）：https://ryukyushimpo.jp/national/entry-5218852.html
+- 今の場所：https://www.google.com/maps?q=26.2130,127.6710
+```
+
 Rules for the output:
 - Every item under 選んでください has 2–3 lettered choices, the first is your recommendation, and each choice is something that can be applied without further research.
 - If you corrected a value yourself (the source clearly says otherwise), list it under 照合済み as `修正: <field> <old> → <new>（出典）` and edit the file.
