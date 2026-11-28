@@ -80,3 +80,18 @@ test('impossible dates and mismatched years fail', () => {
   expect(ok(b)).toBe(false);
   expect(ok(c)).toBe(false);
 });
+
+test('attendance.hidden and occurrence.date_text survive parsing', () => {
+  const e = clone(aoi);
+  e.attendance.hidden = true;
+  e.occurrences = [{ year: 2027, status: 'estimated', dates: [{ start: '2027-03-21', end: '2027-04-10' }], date_text: '3月下旬〜4月上旬' }];
+  const r = eventFileSchema.parse(e);
+  expect(r.attendance?.hidden).toBe(true);
+  expect(r.occurrences[0].date_text).toBe('3月下旬〜4月上旬');
+});
+
+test('date_text without dates fails', () => {
+  const e = clone(aoi);
+  e.occurrences = [{ year: 2027, status: 'estimated', date_text: '5月中旬' }];
+  expect(ok(e)).toBe(false);
+});

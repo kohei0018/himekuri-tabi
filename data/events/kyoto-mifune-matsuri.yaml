@@ -1,4 +1,3 @@
-# verify-events 2026-11-19 済み
 id: kyoto-mifune-matsuri
 name: 三船祭
 kind: event
@@ -14,7 +13,7 @@ summary: 車折神社の祭りで、嵐山・渡月橋の上流の大堰川に�
 official_url: https://www.kurumazakijinja.or.jp/mifunemathuri2.html
 attendance:
   value: 100000
-  basis: 報道
+  basis: ガイド掲載
   source_url: https://www.japan.travel/tw/spot/74/
 rules:
   - { type: nth_weekday, month: 5, weekday: 0, n: 3 }

@@ -14,6 +14,7 @@ export type ResolvedEvent = Omit<EventFile, 'rules' | 'occurrences' | 'bloom'> &
   dates: DateRange[];
   status: Status;
   ruleText?: string;
+  dateText?: string;
   sourceUrl?: string;
   forecastUrl?: string;
 };

@@ -1,4 +1,3 @@
-# verify-events 2026-11-19 済み
 id: kyoto-sakura-yosakoi
 name: 京都さくらよさこい
 kind: event
@@ -14,7 +13,7 @@ summary: 学生が中心になって始めたよさこい祭り。岡崎公園�
 official_url: https://www.sakuyosa.com/
 attendance:
   value: 50000
-  basis: 報道
+  basis: ガイド掲載
   source_url: https://rurubu.jp/andmore/spot/20004116
 rules:
   - { type: nth_weekday, month: 4, weekday: 6, n: 1, length: 2 }

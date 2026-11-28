@@ -37,6 +37,8 @@ export const occurrenceSchema = z
     status: statusSchema,
     dates: z.array(dateRangeSchema).min(1).optional(),
     source_url: url.optional(),
+    // 日付の代わりにサイトに出す文（dates は検索用に残す）
+    date_text: z.string().min(1).optional(),
     note: z.string().optional(),
   })
   .superRefine((o, ctx) => {
@@ -45,6 +47,9 @@ export const occurrenceSchema = z
     }
     if (o.dates?.some((r) => !r.start.startsWith(`${o.year}-`))) {
       ctx.addIssue({ code: 'custom', message: 'dates の年が year と違う' });
+    }
+    if (o.date_text && !o.dates) {
+      ctx.addIssue({ code: 'custom', message: 'date_text には検索用の dates が必須' });
     }
   });
 
@@ -59,6 +64,8 @@ export const attendanceSchema = z.object({
   value: z.number().int().positive(),
   basis: z.string().min(1),
   source_url: url,
+  // true なら数字は検索（規模・混雑）にだけ使い、サイトには出さない
+  hidden: z.boolean().optional(),
 });
 
 export const eventFileSchema = z
