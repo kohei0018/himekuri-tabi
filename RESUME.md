@@ -13,15 +13,15 @@
 | 項目 | 状態 |
 | --- | --- |
 | 本番 | https://himekuri-tabi.idotworks-lab.workers.dev （Cloudflare Workers、mainへのプッシュで自動公開） |
-| 中身 | 京都府 2027年3〜5月の10件（PR #1 でマージ済み）＋見本3件（大阪・沖縄・札幌、`# SAMPLE: 未照合`） |
+| 中身 | 京都府の10件（PR #1）・大阪府の9件（PR #9）はマージ済み。沖縄県の5件は PR #11（答え待ち）。見本2件（大阪の天神祭・札幌の桜、`# SAMPLE: 未照合`） |
 | 公開範囲 | URLを知っていれば誰でも見られる。Search Console は未登録（.com に切り替えてから） |
 | CI | GitHub Actions（型チェック・ユニットテスト109件・ビルド・ビルド後のテスト10件）＋Cloudflare Workers Builds。すべて成功 |
-| 開いているPR | 管理者用の選択ページ（`npm run review`） |
+| 開いているPR | #11 沖縄県 2027年3〜5月（選んでください9項目、オーナーの答え待ち） |
 
 ## 次にやること（上から順に）
 
 1. **選択ページのPR**をマージ（オーナーが「マージして」と言ったら）
-2. **大阪・沖縄のデータPR**を1地域ずつ作る（手順は下の「データのPR」）。オーナーが選択ページで全項目を答え、判断を `docs/data-review/decisions.md` に記録する
+2. **沖縄のデータPR（#11）**：オーナーが選択ページで9項目に答えたら、`.answers.json` を反映し、判断を `docs/data-review/decisions.md` に記録して push → 「マージして」でマージ
 3. 京都・大阪・沖縄の判断から**ルールを作って** `draft-events` / `verify-events` スキルに入れる → **北海道**からはルールで決める。終わったら残りの見本（`naha-hari`、`osaka-tenjin-matsuri`、`sapporo-sakura`）も置き換わる
 4. **アクセス解析**（必要になったら）：Cloudflare の Web Analytics → Add a site → `himekuri-tabi.idotworks-lab.workers.dev` → Manage site の `"token"` を Claude に伝える → `src/config.ts` の `CF_BEACON_TOKEN` に入れるPR
 5. **毎月の日程の更新**：`refresh-dates` スキル（2027年の発表は年明けから）
