@@ -38,8 +38,8 @@
 ## データのPR（地域ごと）
 
 1. `git switch -c data/<地域>-2027-spring`
-2. サブエージェントで `draft-events` スキル（地域・期間 2027-03-01〜05-31）
-3. **別の**サブエージェントで `verify-events` スキル（下書きを書いていないエージェント）
+2. サブエージェント `event-researcher`（Sonnet）で `draft-events` スキル（地域・期間 2027-03-01〜05-31）
+3. **別の** `event-researcher` で `verify-events` スキル（下書きを書いていないエージェント）
 4. `npm test` / `npm run build` / `npm run test:build`
 5. PR の本文：入れたもの・照合済み・選んでください・入れなかったもの（PR #1 の形）。**判断用のURLリスト** `docs/data-review/<地域>-2027-spring.md` を同じPRに入れ、本文からリンクする（オーナーの希望。項目ごとに出典とGoogleマップのリンク）
 6. オーナーに「`npm run review` → http://localhost:4400 で答えて」と伝える。「答えた」と言われたら `docs/data-review/<地域>-2027-spring.answers.json` を読んで反映し、判断を `decisions.md` に記録して push（`.answers.json` もPRに入れる）
@@ -63,6 +63,7 @@
 | `docs/superpowers/plans/2026-11-19-himekuri-tabi-mvp.md` | MVPの実装計画（完了済み） |
 | `docs/ops/cloudflare-setup.md` / `domain-switch.md` | 公開と .com 切り替えの手順 |
 | `.claude/skills/` | `draft-events` / `verify-events` / `refresh-dates` |
+| `.claude/agents/event-researcher.md` | データの調べもの用のサブエージェント（Sonnet）。コードの最終レビューは Opus を指定して起動する |
 | `scripts/review-server.mjs` | 管理者用の選択ページ（`npm run review` → http://localhost:4400、このPCだけ） |
 | `docs/data-review/` | 確認用URLリスト・答え（`.answers.json`）・判断の記録（`decisions.md`） |
 | `docs/design/祭りカレンダー トップページ案.html` | デザイン案（元：https://claude.ai/artifact/R2RnNfJovArwXRgqUArk2H） |
