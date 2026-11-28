@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "test:build": "vitest run --config vitest.build.config.ts"
+    "test:build": "vitest run --config vitest.build.config.ts",
+    "review": "node scripts/review-server.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

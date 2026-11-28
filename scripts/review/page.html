@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選択ページ（ひめくり旅）</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --text: #1f1d1a; --sub: #6b665e; --line: #ddd8ce;
+    --accent: #c2410c; --accent-bg: #fff1e8; --on: #ffffff; --ok: #15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171614; --card: #22201d; --text: #eeeae3; --sub: #a59f95; --line: #3a3732;
+      --accent: #fb923c; --accent-bg: #3a2416; --on: #171614; --ok: #4ade80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 120px; }
+  h1 { font-size: 22px; margin: 8px 0 4px; }
+  a { color: var(--accent); }
+  .sub { color: var(--sub); font-size: 14px; margin: 0; }
+  .list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .list a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--text); }
+  .done { color: var(--ok); font-weight: 700; white-space: nowrap; }
+  .todo { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .bar { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 8px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-bottom: 1px solid var(--line); }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+  .item.unanswered { border-left: 4px solid var(--accent); }
+  .item h2 { font-size: 17px; margin: 0 0 10px; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice { text-align: left; font: inherit; color: var(--text); background: transparent; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+  .choice b { flex: none; }
+  .choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on); }
+  .rec { flex: none; font-size: 12px; border: 1px solid currentColor; border-radius: 99px; padding: 0 8px; margin-left: auto; }
+  .links { margin: 10px 0 0; padding-left: 1.2em; font-size: 14px; overflow-wrap: anywhere; }
+  .notes { margin: 6px 0 0; padding-left: 1.2em; font-size: 14px; color: var(--sub); }
+  textarea { width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-top: 10px; min-height: 2.6em; resize: vertical; }
+  .btn { font: inherit; font-weight: 700; border-radius: 10px; padding: 10px 16px; cursor: pointer; border: 1.5px solid var(--accent); }
+  .btn-primary { background: var(--accent); color: var(--on); }
+  .btn-outline { background: transparent; color: var(--accent); }
+  .foot { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); }
+  .foot .inner { max-width: 760px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .status { font-size: 14px; color: var(--sub); }
+  .status.err { color: var(--accent); font-weight: 700; }
+  label.overall { display: block; margin-top: 20px; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="sub">読み込み中…</p></main>
+<script>
+const app = document.getElementById('app');
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+};
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || `エラー（${r.status}）`);
+  return body;
+}
+
+async function showLists() {
+  document.title = '選択ページ（ひめくり旅）';
+  const lists = await api('/api/lists');
+  const rows = lists.map((l) =>
+    el('a', { href: `#${l.name}` },
+      el('span', {}, l.title || l.name),
+      l.answered === l.count ? el('span', { class: 'done' }, '回答済み') : el('span', { class: 'todo' }, `未回答 ${l.count - l.answered}`)));
+  app.replaceChildren(
+    el('h1', {}, '選んでください'),
+    el('p', { class: 'sub' }, 'データPRの確認用リストです。答えて保存したら、チャットで「答えた」と伝えてください。'),
+    rows.length ? el('div', { class: 'list' }, ...rows) : el('p', {}, 'まだリストがありません。'));
+}
+
+async function showList(name) {
+  const doc = await api(`/api/lists/${encodeURIComponent(name)}`);
+  document.title = `${doc.title}（選択ページ）`;
+  const state = { items: {}, overall: doc.answers.overall || '' };
+  for (const i of doc.items) {
+    const a = doc.answers.items[i.no] || {};
+    state.items[i.no] = { choice: a.choice || '', comment: a.comment || '' };
+  }
+  let dirty = false;
+  const counter = el('span', { class: 'sub' });
+  const status = el('span', { class: 'status' }, doc.answers.items && Object.keys(doc.answers.items).length ? '前回の答えを読み込みました' : '');
+  const cards = [];
+
+  const refresh = () => {
+    const left = doc.items.filter((i) => !state.items[i.no].choice).length;
+    counter.textContent = left ? `未回答 ${left} / ${doc.items.length}` : `全部回答済み（${doc.items.length}件）`;
+    for (const c of cards) c.refresh();
+  };
+  const touch = () => { dirty = true; status.textContent = 'まだ保存していません'; status.className = 'status'; refresh(); };
+
+  for (const item of doc.items) {
+    const buttons = item.choices.map((c, idx) => {
+      const b = el('button', { type: 'button', class: 'choice', 'aria-pressed': 'false',
+        onclick: () => { const s = state.items[item.no]; s.choice = s.choice === c.letter ? '' : c.letter; touch(); } },
+        el('b', {}, `${c.letter}.`), el('span', {}, c.text), idx === 0 ? el('span', { class: 'rec' }, 'おすすめ') : null);
+      b.dataset.letter = c.letter;
+      return b;
+    });
+    const comment = el('textarea', { placeholder: 'コメント（なくてよい）', 'aria-label': `${item.no}番へのコメント`,
+      oninput: (e) => { state.items[item.no].comment = e.target.value; touch(); } });
+    comment.value = state.items[item.no].comment;
+    const card = el('section', { class: 'item' },
+      el('h2', {}, `${item.no}. ${item.title}`),
+      el('div', { class: 'choices' }, ...buttons),
+      item.links.length ? el('ul', { class: 'links' }, ...item.links.map((l) =>
+        el('li', {}, `${l.label}：`, el('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.url)))) : null,
+      item.notes.length ? el('ul', { class: 'notes' }, ...item.notes.map((n) => el('li', {}, n))) : null,
+      comment);
+    card.refresh = () => {
+      const ch = state.items[item.no].choice;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.letter === ch));
+      card.classList.toggle('unanswered', !ch);
+    };
+    cards.push(card);
+  }
+
+  const overall = el('textarea', { id: 'overall', placeholder: '全体への質問・コメント（なくてよい）',
+    oninput: (e) => { state.overall = e.target.value; touch(); } });
+  overall.value = state.overall;
+
+  const save = async () => {
+    status.textContent = '保存中…'; status.className = 'status';
+    try {
+      const r = await api(`/api/lists/${encodeURIComponent(name)}/answers`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(state) });
+      dirty = false;
+      const t = new Date(r.saved_at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+      status.textContent = `保存しました（${t}）`;
+    } catch (e) {
+      status.textContent = `保存できませんでした：${e.message}`; status.className = 'status err';
+    }
+  };
+
+  const allRec = el('button', { type: 'button', class: 'btn btn-outline',
+    onclick: () => { for (const i of doc.items) if (!state.items[i.no].choice) state.items[i.no].choice = i.choices[0].letter; touch(); } },
+    '未回答を全部おすすめ（A）にする');
+
+  window.onbeforeunload = (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } };
+  isDirty = () => dirty;
+
+  app.replaceChildren(
+    el('p', { class: 'sub' }, el('a', { href: '#' }, '← 一覧')),
+    el('h1', {}, doc.title || name),
+    el('div', { class: 'bar' }, counter, allRec),
+    ...cards,
+    el('label', { class: 'overall', for: 'overall' }, '全体へのコメント'),
+    overall,
+    el('div', { class: 'foot' }, el('div', { class: 'inner' },
+      el('button', { type: 'button', class: 'btn btn-primary', onclick: save }, '保存'), status)));
+  refresh();
+}
+
+let isDirty = () => false;
+let current = location.hash;
+async function route() {
+  if (location.hash !== current && isDirty() && !confirm('保存していない答えがあります。移動しますか？')) {
+    history.replaceState(null, '', current || '#');
+    return;
+  }
+  current = location.hash;
+  isDirty = () => false;
+  window.onbeforeunload = null;
+  const name = decodeURIComponent(location.hash.slice(1));
+  try {
+    if (name) await showList(name);
+    else await showLists();
+  } catch (e) {
+    app.replaceChildren(el('p', {}, `開けませんでした：${e.message}`), el('p', {}, el('a', { href: '#' }, '← 一覧')));
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
