@@ -76,3 +76,19 @@ test('broken answers file opens empty', async () => {
   const doc = await (await fetch(base + '/api/lists/osaka-2027-spring')).json();
   expect(doc.answers).toEqual({ items: {}, overall: '' });
 });
+
+test('malformed percent-encoding is 400, foreign Host is 403', async () => {
+  expect((await fetch(base + '/api/lists/%E0%A4%A')).status).toBe(400);
+  const { request } = await import('node:http');
+  const status = await new Promise<number>((resolve) => {
+    const u = new URL(base);
+    request({ host: u.hostname, port: u.port, path: '/api/lists', headers: { host: 'evil.example' } }, (res) => { res.resume(); resolve(res.statusCode ?? 0); }).end();
+  });
+  expect(status).toBe(403);
+});
+
+test('list response carries parser warnings', async () => {
+  writeFileSync(join(dir, 'okinawa-2027-spring.md'), '# 確認用URLリスト：沖縄\n\n## 1. ok\n\nA. はい　B. いいえ\n\n## 2. 壊れ\n\nはい／いいえ\n');
+  const doc = await (await fetch(base + '/api/lists/okinawa-2027-spring')).json();
+  expect(doc.warnings).toEqual(['2. 壊れ']);
+});

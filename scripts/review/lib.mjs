@@ -8,8 +8,12 @@
  * @typedef {{ items: Record<string, Answer>, overall: string, saved_at: string }} Answers
  */
 
-const CHOICE_LINE = /^[A-E]\.\s*/u;
-const CHOICE_SPLIT = /(?:^|[\s　]+)([A-E])\.\s*/u;
+// 全角の「１．」「Ａ．」も受け付ける（日本語で書くと混ざりやすい）
+const CHOICE_LINE = /^[A-EＡ-Ｅ][.．]\s*/u;
+const CHOICE_SPLIT = /(?:^|[\s　]+)([A-EＡ-Ｅ])[.．]\s*/u;
+const HEADING = /^##\s+([0-9０-９]+)[.．]\s*(.+)$/u;
+/** 全角英数字 → 半角 @param {string} s */
+const half = (s) => s.replace(/[０-９Ａ-Ｚ]/gu, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 const LINK_LINE = /^-\s*(.+?)\s*[：:]\s*(https?:\/\/\S+)\s*$/u;
 
 /** @param {string} line @returns {Choice[]} */
@@ -17,11 +21,11 @@ function splitChoices(line) {
   // split with a capture group gives ['', 'A', 'text', 'B', 'text', ...]
   const parts = line.split(new RegExp(CHOICE_SPLIT.source, 'gu'));
   const out = [];
-  for (let i = 1; i < parts.length; i += 2) out.push({ letter: parts[i], text: parts[i + 1].trim() });
+  for (let i = 1; i < parts.length; i += 2) out.push({ letter: half(parts[i]), text: parts[i + 1].trim() });
   return out;
 }
 
-/** @param {string} md @returns {{ title: string, items: Item[] }} */
+/** @param {string} md @returns {{ title: string, items: Item[], warnings: string[] }} */
 export function parseReviewMd(md) {
   const lines = md.replace(/\r\n?/g, '\n').split('\n');
   let title = '';
@@ -29,8 +33,11 @@ export function parseReviewMd(md) {
   const items = [];
   /** @type {Item | null} */
   let cur = null;
+  /** 番号付きの見出しなのに選択肢が読めなかったもの（黙って消さずに画面で知らせる） */
+  const warnings = [];
   const flush = () => {
     if (cur && cur.choices.length) items.push(cur);
+    else if (cur) warnings.push(`${cur.no}. ${cur.title}`);
     cur = null;
   };
   for (const raw of lines) {
@@ -39,10 +46,10 @@ export function parseReviewMd(md) {
       title = line.slice(2).replace(/^確認用URLリスト[：:]\s*/u, '').trim();
       continue;
     }
-    const h = line.match(/^##\s+(\d+)\.\s*(.+)$/u);
+    const h = line.match(HEADING);
     if (h) {
       flush();
-      cur = { no: h[1], title: h[2].trim(), choices: [], links: [], notes: [] };
+      cur = { no: half(h[1]), title: h[2].trim(), choices: [], links: [], notes: [] };
       continue;
     }
     if (line.startsWith('## ')) {
@@ -59,7 +66,7 @@ export function parseReviewMd(md) {
     else if (line.startsWith('- ')) cur.notes.push(line.slice(2).trim());
   }
   flush();
-  return { title, items };
+  return { title, items, warnings };
 }
 
 /** @param {string} name */

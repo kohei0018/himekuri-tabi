@@ -85,14 +85,17 @@ export function createReviewServer(dir) {
 
     const m = path.match(/^\/api\/lists\/([^/]+)(\/answers)?$/);
     if (m) {
-      const name = decodeURIComponent(m[1]);
+      let name = '';
+      try {
+        name = decodeURIComponent(m[1]);
+      } catch {}
       if (!isValidName(name)) return json(res, 400, { error: '名前が正しくありません' });
       const doc = await loadDoc(name);
       if (!doc) return json(res, 404, { error: 'リストがありません' });
 
       if (req.method === 'GET' && !m[2]) {
         const a = await loadAnswers(name);
-        return json(res, 200, { name, title: doc.title, items: doc.items, answers: { items: a.items, overall: a.overall } });
+        return json(res, 200, { name, title: doc.title, items: doc.items, warnings: doc.warnings, answers: { items: a.items, overall: a.overall } });
       }
 
       if (req.method === 'POST' && m[2]) {

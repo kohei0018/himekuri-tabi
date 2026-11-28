@@ -153,6 +153,7 @@ async function showList(name) {
   app.replaceChildren(
     el('p', { class: 'sub' }, el('a', { href: '#' }, '← 一覧')),
     el('h1', {}, doc.title || name),
+    doc.warnings && doc.warnings.length ? el('p', { class: 'status err' }, `読み取れなかった項目があります（Claude に伝えてください）：${doc.warnings.join('、')}`) : null,
     el('div', { class: 'bar' }, counter, allRec),
     ...cards,
     el('label', { class: 'overall', for: 'overall' }, '全体へのコメント'),
@@ -172,8 +173,8 @@ async function route() {
   current = location.hash;
   isDirty = () => false;
   window.onbeforeunload = null;
-  const name = decodeURIComponent(location.hash.slice(1));
   try {
+    const name = decodeURIComponent(location.hash.slice(1));
     if (name) await showList(name);
     else await showLists();
   } catch (e) {

@@ -76,3 +76,16 @@ test('validates answers', () => {
   expect(r.value.overall).toBe('全体');
   expect(Number.isNaN(Date.parse(r.value.saved_at))).toBe(false);
 });
+
+test('accepts full-width numbers, periods and letters', () => {
+  const doc = parseReviewMd('# x\n\n## １．全角\n\nＡ．はい　Ｂ．いいえ\n\n## 2. 半角\n\nA. はい　B. いいえ\n');
+  expect(doc.items.map((i: { no: string }) => i.no)).toEqual(['1', '2']);
+  expect(doc.items[0].choices).toEqual([{ letter: 'A', text: 'はい' }, { letter: 'B', text: 'いいえ' }]);
+  expect(doc.warnings).toEqual([]);
+});
+
+test('warns about numbered sections that produced no item', () => {
+  const doc = parseReviewMd('# x\n\n## 1. 選択肢なし\n\n- メモ\n\n## 2. ok\n\nA. はい　B. いいえ\n\n## メモ\n');
+  expect(doc.items).toHaveLength(1);
+  expect(doc.warnings).toEqual(['1. 選択肢なし']);
+});
