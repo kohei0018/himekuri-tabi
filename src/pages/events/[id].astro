@@ -16,7 +16,7 @@ interface Props {
 const { event: e, areas } = Astro.props;
 const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 const range = (r: { start: string; end: string }) => (r.start === r.end ? md(r.start) : `${md(r.start)}〜${md(r.end)}`);
-const when = e.dates.map(range).join('・');
+const when = e.dateText ?? e.dates.map(range).join('・');
 const label = statusLabel(e.status);
 const description = `${when}（${label}）・${e.prefecture}${e.city}。${e.summary}`;
 ---
@@ -34,7 +34,7 @@ const description = `${when}（${label}）・${e.prefecture}${e.city}。${e.summ
     <p>{e.summary}</p>
 
     <dl class="facts">
-      {e.attendance && (
+      {e.attendance && !e.attendance.hidden && (
         <>
           <dt>動員数</dt>
           <dd>約{e.attendance.value.toLocaleString("ja-JP")}人（推計値{e.attendance.basis === "推計" ? "" : `・${e.attendance.basis}`}） <a href={e.attendance.source_url} rel="nofollow noopener">出典</a></dd>

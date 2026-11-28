@@ -89,3 +89,17 @@ test('calendar with no events in any month shows the empty message', () => {
   const r: SearchResult = { mode: 'calendar', area: kyoto, months: [{ month: '2027-08', hits: [] }] };
   expect(renderResult(r, none)).toContain('この時期のイベントはまだありません');
 });
+
+test('hidden attendance is not shown on the card', () => {
+  const e = ev({ name: '背割堤', dates: [d('2027-07-21')], attendance: { value: 150000, basis: '主催者発表', source_url: 'https://x.org', hidden: true } });
+  const r: SearchResult = { mode: 'overlap', area: kyoto, period: d('2027-07-20', '2027-07-22'), hits: [{ event: e, days: e.dates }] };
+  expect(renderResult(r, none)).not.toContain('動員');
+});
+
+test('dateText replaces the dates on the card', () => {
+  const e = ev({ name: '背割堤', dates: [d('2027-07-21')], dateText: '7月下旬（日程は後日発表）' });
+  const r: SearchResult = { mode: 'overlap', area: kyoto, period: d('2027-07-20', '2027-07-22'), hits: [{ event: e, days: e.dates }] };
+  const html = renderResult(r, none);
+  expect(html).toContain('7月下旬（日程は後日発表）');
+  expect(html).not.toContain('7/21');
+});

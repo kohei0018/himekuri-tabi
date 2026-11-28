@@ -14,6 +14,7 @@ export function toResolved(files: EventFile[], year: number): ResolvedEvent[] {
       ...rest,
       ...resolved,
       ...(text ? { ruleText: text } : {}),
+      ...(occ?.date_text ? { dateText: occ.date_text } : {}),
       ...(occ?.source_url ? { sourceUrl: occ.source_url } : {}),
       ...(bloom ? { forecastUrl: bloom.forecast_url } : {}),
     });

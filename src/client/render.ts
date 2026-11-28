@@ -33,11 +33,11 @@ function card(h: Hit, opts: { from?: { lat: number; lng: number }; crowded?: Dat
   const e = h.event;
   const isCrowded = (opts.crowded ?? []).some((d) => h.days.some((r) => d >= r.start && d <= r.end));
   const km = opts.from ? `約${Math.round(distanceKm(opts.from, e))}km` : '';
-  const meta = [`${e.prefecture} ${e.city}`, km, e.attendance ? `動員 約${e.attendance.value.toLocaleString('ja-JP')}人（推計）` : '']
+  const meta = [`${e.prefecture} ${e.city}`, km, e.attendance && !e.attendance.hidden ? `動員 約${e.attendance.value.toLocaleString('ja-JP')}人（推計）` : '']
     .filter(Boolean)
     .join(' · ');
   return `<article class="card${isCrowded ? ' is-crowded' : ''}">
-<div class="card-head"><span class="card-date">${h.days.map(rangeLabel).join('・')}</span>${badge(e)}</div>
+<div class="card-head"><span class="card-date">${esc(e.dateText ?? h.days.map(rangeLabel).join('・'))}</span>${badge(e)}</div>
 <h3><a href="/events/${esc(e.id)}/">${esc(e.name)}</a></h3>
 <p class="meta">${esc(meta)}</p>
 ${isCrowded ? '<span class="tag-crowd">宿が埋まりやすい日</span>' : ''}
