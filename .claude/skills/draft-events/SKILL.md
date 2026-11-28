@@ -37,7 +37,8 @@ summary: 1〜2文。何が見られるか。日程や会場の変更予定は no
 official_url: https://...        # the organizer's page; if none exists, the closest public page + flag
 attendance:                      # kind: event only, required
   value: 35000
-  basis: 警察発表                # one of: 主催者発表 / 警察発表 / 報道 / 推計
+  basis: 警察発表                # one of: 主催者発表 / 警察発表 / 報道 (news media only) / ガイド掲載 (travel guide or tourism site, e.g. るるぶ, JNTO) / 推計
+  # hidden: true                 # only when the owner chose not to show the number; it still drives size and crowd checks
   source_url: https://...        # the page that states the number
 rules:                           # how the date repeats (not for bloom)
   - { type: fixed, month: 5, day: 15 }
