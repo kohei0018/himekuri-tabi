@@ -1,6 +1,5 @@
-# verify-events 2026-11-28 済み
 id: osaka-expo-park-sakura
-name: 万博記念公園 桜まつり（SAKURA EXPO）
+name: 万博記念公園 SAKURA EXPO
 kind: event
 genre: [祭り, ライトアップ]
 country: JP
@@ -10,16 +9,18 @@ city: 吹田市
 lat: 34.8095
 lng: 135.5324
 nearest: { city: 大阪市, airport: ITM }
-summary: 日本さくら名所100選の万博記念公園で、約5,500本の桜に合わせて開く桜まつり。東大路の桜並木は開花に合わせて夜のライトアップもある。
-official_url: https://www.expo70-park.jp/
+summary: 約5,500本の桜が咲く万博記念公園の春のイベント。東大路の桜並木の夜間ライトアップ、お祭り広場のSAKURAフードコート、日本庭園の茶室の特別公開がある。
+official_url: https://www.pref.osaka.lg.jp/hodo/fumin/o070130/prs_51190.html
 attendance:
   value: 317446
   basis: 主催者発表
   source_url: https://www.pref.osaka.lg.jp/documents/137677/08_r08-1_raiensyanojyoukyou.pdf
+  hidden: true
 rules:
   - { type: manual }
 occurrences:
   - year: 2027
     status: estimated
     dates: [{ start: '2027-03-20', end: '2027-04-04' }]
-    note: 2026年は3/20〜4/5（大阪府の発表）。2027年の公式発表は未確認。ライトアップの日は開花に合わせて決まる。動員数は2026年3月の自然文化園の入園者数（まつり単独の数字はない）。入園は有料
+    date_text: 3月下旬〜4月上旬（毎年3月に発表）
+    note: 2025年は3/20〜4/6、2026年は3/20〜4/5（大阪府の報道発表）。ライトアップは日没〜21時。2027年の公式発表は未確認。ライトアップの日は開花に合わせて決まる。動員数は2026年3月の自然文化園の入園者数（まつり単独の数字はない）。入園は有料
