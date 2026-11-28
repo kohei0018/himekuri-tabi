@@ -1,0 +1,25 @@
+id: okinawa-kokusai-bunkasai
+name: 島ぜんぶでお〜きな祭 沖縄国際文化祭
+kind: event
+genre: [祭り, 文化祭]
+country: JP
+region: domestic
+prefecture: 沖縄県
+city: 那覇市
+lat: 26.2147
+lng: 127.6901
+nearest: { city: 那覇市, airport: OKA }
+summary: 国際通り周辺を中心に、レッドカーペット、映画上映、トークショー、音楽イベントなどが2日間行われる。沖縄国際映画祭の後継イベント。
+official_url: https://oicf.jp/
+attendance:
+  value: 100000
+  basis: 主催者発表
+  source_url: https://oicf.jp/news/news-541/
+rules:
+  - { type: manual }
+occurrences:
+  - year: 2027
+    status: confirmed
+    dates: [{ start: '2027-04-24', end: '2027-04-25' }]
+    source_url: https://oicf.jp/news/news-551/
+    note: 会場は国際通り／桜坂劇場／てんぶす広場／美らSUNビーチ（座標は桜坂劇場付近）。内容は今後発表

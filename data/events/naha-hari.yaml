@@ -1,4 +1,3 @@
-# SAMPLE: 未照合。本番データのPRで置き換える
 id: naha-hari
 name: 那覇ハーリー
 kind: event
@@ -7,13 +6,18 @@ country: JP
 region: domestic
 prefecture: 沖縄県
 city: 那覇市
-lat: 26.2063
-lng: 127.6656
+lat: 26.2271
+lng: 127.6813
 nearest: { city: 那覇市, airport: OKA }
-summary: 爬竜船（はりゅうせん）で競う海の行事。ゴールデンウィークの那覇港がにぎわう。
-official_url: https://www.naha-navi.or.jp/
-attendance: { value: 200000, basis: 推計, source_url: https://www.naha-navi.or.jp/ }
+summary: 爬龍船（はりゅうせん）で競う、航海の安全と豊漁を祈る海の行事。ゴールデンウィークの那覇港で3日間行われる。
+official_url: https://www.city.naha.okinawa.jp/mayor/kaiken/1011573/1011789.html
+attendance:
+  value: 135000
+  basis: 報道
+  source_url: https://ryukyushimpo.jp/news/entry-4210468.html
 rules:
   - { type: fixed, month: 5, day: 3, length: 3 }
 occurrences:
-  - { year: 2027, status: estimated }
+  - year: 2027
+    status: estimated
+    note: 2025・2026年は5/3〜5/5。2027年から会場を新港ふ頭から那覇ふ頭へ変える方針（2026年4月発表、琉球新報）で、正式決定は未確認。座標は2026年までの会場（新港ふ頭そば）。2027年の公式発表は未確認

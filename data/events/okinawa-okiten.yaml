@@ -1,0 +1,21 @@
+id: okinawa-okiten
+name: 沖展（第78回）
+kind: exhibition
+genre: [展示]
+country: JP
+region: domestic
+prefecture: 沖縄県
+city: 浦添市
+lat: 26.2512
+lng: 127.7235
+nearest: { city: 那覇市, airport: OKA }
+summary: 沖縄の公募美術展。絵画・彫刻・工芸・写真・書などの入選作を、毎年この時期に集めて展示する。
+official_url: https://okiten.okinawatimes.co.jp/cms/eventplace/
+rules:
+  - { type: manual }
+occurrences:
+  - year: 2027
+    status: confirmed
+    dates: [{ start: '2027-03-20', end: '2027-04-04' }]
+    source_url: https://okiten.okinawatimes.co.jp/cms/eventplace/
+    note: 会場はANA ARENA浦添（浦添市民体育館）。10:00〜18:00（入場は17:30まで）

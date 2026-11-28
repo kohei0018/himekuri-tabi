@@ -1,0 +1,23 @@
+id: okinawa-ie-lily-matsuri
+name: 伊江島ゆり祭り
+kind: event
+genre: [祭り, 花]
+country: JP
+region: domestic
+prefecture: 沖縄県
+city: 伊江村
+lat: 26.7365
+lng: 127.8099
+nearest: { city: 本部町, airport: OKA }
+summary: 伊江村リリーフィールド公園で、純白のテッポウユリと世界のゆり約90品種が見られる。伊江港から無料シャトルバスの運行予定あり（2026年）。
+official_url: https://www.iejima.org/document/2026020400017/
+attendance:
+  value: 13000
+  basis: ガイド掲載
+  source_url: https://rurubu.jp/andmore/spot/20001783
+rules:
+  - { type: fixed, month: 4, day: 25, length: 11 }
+occurrences:
+  - year: 2027
+    status: estimated
+    note: 2026年は4/25〜5/5、2023年は4/22〜5/7（開花に合わせて毎年少し変わる）。2027年の公式発表は未確認
