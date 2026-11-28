@@ -62,7 +62,7 @@
 | `docs/superpowers/specs/2026-11-19-himekuri-tabi-mvp-design.md` | MVPの設計書（ここが正） |
 | `docs/superpowers/plans/2026-11-19-himekuri-tabi-mvp.md` | MVPの実装計画（完了済み） |
 | `docs/ops/cloudflare-setup.md` / `domain-switch.md` | 公開と .com 切り替えの手順 |
-| `.claude/skills/` | `draft-events` / `verify-events` / `refresh-dates` |
+| `.claude/skills/` | `draft-events` / `verify-events` / `refresh-dates` / `add-events`（オーナーが「〇〇も入れて」と言ったとき、選択ページで追加候補に「入れる」を選んだとき） |
 | `.claude/agents/event-researcher.md` | データの調べもの用のサブエージェント（Sonnet）。コードの最終レビューは Opus を指定して起動する |
 | `scripts/review-server.mjs` | 管理者用の選択ページ（`npm run review` → http://localhost:4400、このPCだけ） |
 | `docs/data-review/` | 確認用URLリスト・答え（`.answers.json`）・判断の記録（`decisions.md`） |

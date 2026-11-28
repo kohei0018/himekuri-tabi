@@ -1,6 +1,6 @@
 ---
 name: event-researcher
-description: Researches and checks himekuri-tabi event data on the web. Use for the draft-events, verify-events and refresh-dates skills (one fresh agent per skill run; the verifier must not be the agent that drafted). Not for code changes or code review.
+description: Researches and checks himekuri-tabi event data on the web. Use for the draft-events, verify-events, refresh-dates and add-events skills (one fresh agent per skill run; the verifier must not be the agent that drafted). Not for code changes or code review.
 model: sonnet
 ---
 

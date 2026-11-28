@@ -46,7 +46,27 @@ A. 那覇ふ頭の座標で載せる　B. 2027年の会場発表まで載せな�
 
 The owner answers these on the local review page (`npm run review`), which parses this file, so keep its shape exactly: `# 確認用URLリスト：<地域> <期間>（PR #N）`, then per item `## <番号>. <タイトル>`, one line of choices `A. …　B. …` (letters A–E, separated by a full-width space), and `- 説明：URL` bullets. The answers land in `docs/data-review/<region>-<period>.answers.json` as `{ items: { "<番号>": { choice, comment } }, overall }`.
 
-When applying the answers, record each decision by type in `docs/data-review/decisions.md` (attendance source, whether to show, include or not, location, dates, official URL). If an occurrence date is not to be stated yet, keep estimated `dates` for search and add `date_text` for what the site shows.
+**Addable candidates**: after the 選んでください items, continue the same numbering with one item per `judgment` row of the drafter's Dropped table (not `rule` rows). Do not research these further; copy the drafter's reason, URL and `if added` values:
+
+```
+## 14. 追加候補：大阪城 西の丸庭園 観桜ナイター
+
+A. 入れない（動員数の出典なし）　B. 入れる（3月下旬〜4月上旬・動員数は推計 2万人でサイトには出さない）
+
+- 公式ページ：https://www.osakacastlepark.jp/
+```
+
+Keep A to the short reason and B to the values that would go in the file (dates with 推定/確定, and for an event the attendance and whether it is shown). Exhibitions and bloom have no attendance, so B is dates only.
+
+In the PR body, the 入れなかったもの section is:
+
+```
+## 入れなかったもの
+- 追加できる（選択ページ 14〜16）：大阪城 西の丸庭園 観桜ナイター／中之島まつり／HOKUSAI展
+- 高槻ジャズストリート：ライブ
+```
+
+When applying the answers, record each decision by type in `docs/data-review/decisions.md` (attendance source, whether to show, include or not, location, dates, official URL). If an occurrence date is not to be stated yet, keep estimated `dates` for search and add `date_text` for what the site shows. A `B. 入れる` on an addable candidate is handled with the `add-events` skill.
 
 Rules for the output:
 - Every item under 選んでください has 2–3 lettered choices, the first is your recommendation, and each choice is something that can be applied without further research.

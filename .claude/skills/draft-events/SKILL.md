@@ -78,8 +78,10 @@ Always flag: coordinates you could not take from a source, a non-organizer `offi
 ## Flags
 <flag list as above>
 ## Dropped
-| name | reason |
+| name | reason | type | url | if added |
 ```
+
+`type` is `judgment` or `rule`. **judgment**: dropped for missing or weak data or a weak draw (no attendance figure, only a few days inside the period, smaller than the other candidates) — the owner may still add these. **rule**: outside the scope by definition (live/sports, permanent, outside the period, already over) — listed only. For each judgment row give one URL you opened about it, and `if added` = the values you would use (dates, and for an event without a source the attendance you would estimate, e.g. `推計 2万人・hidden`).
 
 ## Common mistakes
 
@@ -89,3 +91,4 @@ Always flag: coordinates you could not take from a source, a non-organizer `offi
 | Filling `dates` for an estimated event | Let `rules` compute; `dates` only for confirmed or manual |
 | Guessing lat/lng | Take it from a page, or flag it |
 | Long prose in `basis` | One category word; details go in the flag or `note` |
+| Dropping a judgment-call candidate with only a name | Give its URL and `if added` values so the owner can add it with one click |
