@@ -1,0 +1,23 @@
+id: osaka-nozaki-mairi
+name: のざきまいり
+kind: event
+genre: [伝統行事, 祭り]
+country: JP
+region: domestic
+prefecture: 大阪府
+city: 大東市
+lat: 34.7189
+lng: 135.6450
+nearest: { city: 大阪市, airport: ITM }
+summary: 野崎観音（慈眼寺）の行事。JR野崎駅からの参道に200軒以上の露店が並ぶ。
+official_url: https://www.city.daito.lg.jp/site/miryoku/19798.html
+attendance:
+  value: 300000
+  basis: ガイド掲載
+  source_url: https://rurubu.jp/andmore/spot/20001877
+rules:
+  - { type: fixed, month: 5, day: 1, length: 8 }
+occurrences:
+  - year: 2027
+    status: estimated
+    note: 2026年は5/1〜5/8、露店は5/1〜5/6（るるぶ）。毎年同じ日取りかは未確認。2027年の公式発表は未確認

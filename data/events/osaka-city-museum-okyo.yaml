@@ -1,0 +1,21 @@
+id: osaka-city-museum-okyo
+name: 特別展「円山応挙 リアルの先へ 空間革命」（大阪市立美術館）
+kind: exhibition
+genre: [展示]
+country: JP
+region: domestic
+prefecture: 大阪府
+city: 大阪市
+lat: 34.6501
+lng: 135.5105
+nearest: { city: 大阪市, airport: ITM }
+summary: 写生の画家として知られる円山応挙を、空間の作り方に注目して見せる特別展。
+official_url: https://www.osaka-art-museum.jp/special_exhibition/10344
+rules:
+  - { type: manual }
+occurrences:
+  - year: 2027
+    status: confirmed
+    dates: [{ start: '2027-02-06', end: '2027-04-04' }]
+    source_url: https://www.osaka-art-museum.jp/special_exhibition/10344
+    note: 前期2/6〜3/7、後期3/9〜4/4（ほかにも展示替えあり）。月曜休館（3/22は開館、3/23は休館）

@@ -1,0 +1,21 @@
+id: osaka-nakka-turner
+name: テート美術館 ターナー展（大阪中之島美術館）
+kind: exhibition
+genre: [展示]
+country: JP
+region: domestic
+prefecture: 大阪府
+city: 大阪市
+lat: 34.6924
+lng: 135.4915
+nearest: { city: 大阪市, airport: ITM }
+summary: 世界最大のターナー・コレクションを持つロンドンのテート美術館から、ターナーの作品が来る回顧展。
+official_url: https://nakka-art.jp/exhibition/date-held/
+rules:
+  - { type: manual }
+occurrences:
+  - year: 2027
+    status: confirmed
+    dates: [{ start: '2027-03-13', end: '2027-06-27' }]
+    source_url: https://nakka-art.jp/wp10/wp-content/uploads/2026/08/2027lineupWEB.pdf
+    note: 展覧会のページはまだない（2026年8月の年間予定の発表のみ）

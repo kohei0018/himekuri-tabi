@@ -1,0 +1,20 @@
+id: osaka-sakura
+name: 大阪の桜
+kind: bloom
+genre: [見頃]
+country: JP
+region: domestic
+prefecture: 大阪府
+city: 大阪市
+lat: 34.6938
+lng: 135.5017
+nearest: { city: 大阪市, airport: ITM }
+summary: 大阪城公園、毛馬桜之宮公園、造幣局のまわりなど、市内のあちこちでソメイヨシノが見頃になる。
+official_url: https://www.data.jma.go.jp/sakura/data/sakura003_07.html
+bloom:
+  station: 大阪
+  flowering: '03-27'
+  full_bloom: '04-04'
+  forecast_url: https://tenki.jp/sakura/
+occurrences:
+  - { year: 2027, status: normal }
