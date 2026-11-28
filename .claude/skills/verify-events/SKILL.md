@@ -44,6 +44,10 @@ A. 那覇ふ頭の座標で載せる　B. 2027年の会場発表まで載せな�
 - 今の場所：https://www.google.com/maps?q=26.2130,127.6710
 ```
 
+The owner answers these on the local review page (`npm run review`), which parses this file, so keep its shape exactly: `# 確認用URLリスト：<地域> <期間>（PR #N）`, then per item `## <番号>. <タイトル>`, one line of choices `A. …　B. …` (letters A–E, separated by a full-width space), and `- 説明：URL` bullets. The answers land in `docs/data-review/<region>-<period>.answers.json` as `{ items: { "<番号>": { choice, comment } }, overall }`.
+
+When applying the answers, record each decision by type in `docs/data-review/decisions.md` (attendance source, whether to show, include or not, location, dates, official URL). If an occurrence date is not to be stated yet, keep estimated `dates` for search and add `date_text` for what the site shows.
+
 Rules for the output:
 - Every item under 選んでください has 2–3 lettered choices, the first is your recommendation, and each choice is something that can be applied without further research.
 - If you corrected a value yourself (the source clearly says otherwise), list it under 照合済み as `修正: <field> <old> → <new>（出典）` and edit the file.
