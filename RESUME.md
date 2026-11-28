@@ -22,7 +22,7 @@
 
 1. **選択ページのPR**をマージ（オーナーが「マージして」と言ったら）
 2. **沖縄のデータPR（#11）**：オーナーが選択ページで9項目に答えたら、`.answers.json` を反映し、判断を `docs/data-review/decisions.md` に記録して push → 「マージして」でマージ
-3. 京都・大阪・沖縄の判断から**ルールを作って** `draft-events` / `verify-events` スキルに入れる → **北海道**からはルールで決める。終わったら残りの見本（`naha-hari`、`osaka-tenjin-matsuri`、`sapporo-sakura`）も置き換わる
+3. 京都・大阪・沖縄の判断から**ルールを作って** `draft-events` / `verify-events` スキルに入れる → **北海道**からはルールで決める。終わったら残りの見本（`osaka-tenjin-matsuri`、`sapporo-sakura`）も置き換わる
 4. **アクセス解析**（必要になったら）：Cloudflare の Web Analytics → Add a site → `himekuri-tabi.idotworks-lab.workers.dev` → Manage site の `"token"` を Claude に伝える → `src/config.ts` の `CF_BEACON_TOKEN` に入れるPR
 5. **毎月の日程の更新**：`refresh-dates` スキル（2027年の発表は年明けから）
 6. その先（設計書 §1 の「やらないこと」から順に）：スマホ用カレンダー（週ごとのリスト）、海外の20〜30件、iCal、地図、.com への切り替え（`docs/ops/domain-switch.md`）
